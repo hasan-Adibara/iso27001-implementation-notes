@@ -2,13 +2,13 @@
 
 Ask a CISO to name the last decision their ISMS changed. Most cannot, and that answer is the audit. ISO 27001 is not a security program -- it is a management system for being honest about risk, and the organizations that fail operationally treat it as a documentation exercise. I have sat on both sides: the red-teamer whose findings mock a certificate on the wall, and the team lead making controls real inside a telco where the certificate matters commercially. Twelve years in, my position is fixed: an ISMS is only as good as the moment it changes a decision, and most implementations cannot name one.
 
-The organizing idea I install in every team is the evidence half-life. Every claim decays: an access review is current the day it is signed; a SIEM rule set decays as the estate changes under it; a supplier inventory decays from the first re-organization. The certification audit samples each claim at one instant, once every year or three, while the claims have half-lives measured in weeks. An ISMS is honest exactly when its refresh cadence is shorter than its claims' half-life, and theater when it is not. Every judgment call becomes tractable once you ask: what is this claim's half-life, and what refreshes it?
+The organizing idea I install in every team is the evidence half-life. The certification audit samples each claim at one instant, once every year or three, while the claims have half-lives measured in weeks. An ISMS is honest exactly when its refresh cadence is shorter than its claims' half-life, and theater when it is not. Every judgment call becomes tractable once you ask: what is this claim's half-life, and what refreshes it?
 
 ## The risk assessment is the product; the certificate is a side effect
 
 Clauses 6.1.2 and 6.1.3 are where implementations live or die, and the failure mode is always the same: a register built top-down from a template, scoring "reputational damage: high" in cells nobody can trace to an asset, threat actor, or control. My method is asset-driven and threat-informed. Inventory the asset classes that carry the business -- for a telco, HSS and subscriber data, the OSS/BSS stack, interconnect and roaming gateways, the management plane. Per class, identify realistic threat paths from actors that actually target the sector. Score risk as likelihood times impact -- not as a feeling about the word "reputation." The resulting register is smaller, harder-hitting, and defensible, because every row answers "how would this happen" with a mechanism.
 
-The size math matters for buy-in: a template register arrives with 300 to 600 rows; a mechanism-grounded register lands at 40 to 80. At two pages of true review per row per cycle, that is 600 versus 160 person-hours a year for the same artifact. The smaller register is not laziness; it is the only version that gets reviewed. The Statement of Applicability -- 93 controls in the 2022 revision -- becomes a consequence of the register instead of a wish list. That traceability is the biggest maturity signal an auditor looks for: does the SoA trace to risk, or to the template?
+At two pages of true review per row per cycle, that is 600 versus 160 person-hours a year for the same artifact. The smaller register is not laziness; it is the only version that gets reviewed. The Statement of Applicability -- 93 controls in the 2022 revision -- becomes a consequence of the register instead of a wish list. That traceability is the biggest maturity signal an auditor looks for: does the SoA trace to risk, or to the template?
 
 ## The operator decision path
 
@@ -16,7 +16,7 @@ The first fork is where to start: the register, the SoA, or the gaps. The tempti
 
 The second fork comes at risk treatment. The tempting option is treating every high risk with a control -- it reads as diligence and inflates the count, which feels like progress. Wrong turn: the standard explicitly permits risk acceptance, and a treatment plan with zero acceptances is a plan nobody priced. The right move is pricing each treatment: some controls cost more than the exposure they remove, and saying so -- signed, dated, exposure quantified -- is a stronger audit artifact than a control implemented badly. The acceptance row teaches leadership the register is real money, which makes future treatment requests land.
 
-The third fork is internal audit staffing. The tempting option is whoever wrote the documentation, because they know where everything is. Wrong turn: clause 9.2 requires impartiality, and the documentation author verifying their own artifact is the shortcut every breach postmortem eventually names. The right move is an auditor who reads technical reality -- someone who can pull a group membership and diff it against review evidence -- even borrowed from another business unit.
+The third fork is internal audit staffing. The tempting option is whoever wrote the documentation, because they know where everything is. The right move is an auditor who reads technical reality -- someone who can pull a group membership and diff it against review evidence -- even borrowed from another business unit.
 
 ## Where implementations actually break: the collision points
 
@@ -60,7 +60,7 @@ The deepest failure I encounter is a metric set rewarding the wrong behavior. Pa
 
 ## Failure modes and how they lie to you
 
-The first failure is the register that passes its first audit and dies in year two. The team built a real register, the certificate arrives, the risk manager moves on, and the successor inherits 60 rows they did not write and cannot re-derive. How you notice: review meeting minutes stop containing changed scores and start containing attendance. Wrong recovery is a documentation refresh sprint -- new template, new scores, same decay. Right recovery is mechanism rows (each one answerable from the asset and the threat path, independently of authorship), which is what makes the register survive its authors.
+The first failure is the register that passes its first audit and dies in year two. How you notice: review meeting minutes stop containing changed scores and start containing attendance. Wrong recovery is a documentation refresh sprint -- new template, new scores, same decay. Right recovery is mechanism rows (each one answerable from the asset and the threat path, independently of authorship), which is what makes the register survive its authors.
 
 The second failure is the acceptance that metastasizes. One signed risk acceptance is governance; forty is a shadow register of unmanaged risk, and I have seen exactly that on a certified telco -- the acceptance list had become a place where every hard decision went to die. How you notice: accepted risks outnumber treated risks and none have expiry dates. Wrong recovery is revoking acceptances wholesale before leadership understands the exposure. Right recovery is expiries: every acceptance carries a revisit date and a named re-approver, so the list cannot silently accumulate.
 
@@ -68,7 +68,7 @@ The third failure is the metric that audits clean and drives nothing. Detection 
 
 ## Making it survive contact with reality
 
-The practices that keep an ISMS alive, from teams I have watched succeed: the risk register is reviewed on incident and pentest output, not just annually on schedule -- every engagement report I deliver should generate register updates, and in healthy organizations it does, within a quarter, with named owners. Internal audit (clause 9.2) is performed by someone who reads technical reality, not someone who verifies the document exists; the difference is visible in whether audit findings reference systems or only clauses. Management review (9.3) produces decisions you can name -- "we accepted X because control cost exceeded exposure, signed, dated" -- rather than minuted attendance. The certification audit is treated as a snapshot, and the surveillance audits do the real work. A pattern worth recording from the certified-organization breaches I have responded to or assessed: they were not usually lying -- they certified a moment, then stopped deciding. The maintenance cadence is the standard's actual demand, and it is also the part no template provides, because a template cannot decide anything.
+The practices that keep an ISMS alive, from teams I have watched succeed: the risk register is reviewed on incident and pentest output, not just annually on schedule -- every engagement report I deliver should generate register updates, and in healthy organizations it does, within a quarter, with named owners. Management review (9.3) produces decisions you can name -- "we accepted X because control cost exceeded exposure, signed, dated" -- rather than minuted attendance. The certification audit is treated as a snapshot, and the surveillance audits do the real work. A pattern worth recording from the certified-organization breaches I have responded to or assessed: they were not usually lying -- they certified a moment, then stopped deciding. The maintenance cadence is the standard's actual demand, and it is also the part no template provides, because a template cannot decide anything.
 
 ## Defender section: telemetry that proves the ISMS is alive
 
@@ -86,7 +86,7 @@ Follow one artifact: a domain service credential, `svc-ossintegrator`, created 2
 
 ## Actor tiers against a certified estate
 
-Script kiddie: never reads the certificate; commodity ransomware hits the certified organization like any other, and the success rate is the honest baseline for what the certificate does not buy. Defenders see the incidents their ISMS predicted, plus the one it did not. Organized intrusion set: reads the certificate as reconnaissance -- public SoA summaries, supplier lists on registrar directories, audit dates inferable from press releases -- and times entry after the last review. Their tradecraft mimics the estate's own service accounts -- the account-compromise playbook at ISMS scale. Advanced/resourced actor: does not need the window; they hold supplier-side positions -- the integrator, the MSP -- where supplier controls (A.5.19-5.23) claim contract clauses and reality is a VPN account unreviewed since onboarding. What each tier predicts: commodity incidents testing the register's coverage, quiet service-account traffic in audit-scarce months, then an incident whose root cause is a third party the register described as a contract. The tier-three prediction is the argument for treating supplier access telemetry as first-class ISMS evidence rather than an annex.
+Defenders see the incidents their ISMS predicted, plus the one it did not. Organized intrusion set: reads the certificate as reconnaissance -- public SoA summaries, supplier lists on registrar directories, audit dates inferable from press releases -- and times entry after the last review. Their tradecraft mimics the estate's own service accounts -- the account-compromise playbook at ISMS scale. Advanced/resourced actor: does not need the window; they hold supplier-side positions -- the integrator, the MSP -- where supplier controls (A.5.19-5.23) claim contract clauses and reality is a VPN account unreviewed since onboarding. What each tier predicts: commodity incidents testing the register's coverage, quiet service-account traffic in audit-scarce months, then an incident whose root cause is a third party the register described as a contract. The tier-three prediction is the argument for treating supplier access telemetry as first-class ISMS evidence rather than an annex.
 
 ## Detection engineering: unsampled principals
 
@@ -110,7 +110,29 @@ Rendered against the access-review roster exported quarterly; any privileged pri
 
 ## What I would hunt next
 
-Three surfaces the cadence argument implies that ISMS programs rarely touch. First, the registrar's own data: accredited certification directories expose client names, standards, and sometimes scope statements -- a reconnaissance surface the ISMS never inventories, and I would treat it as a public asset register. Second, exception inventories: every SoA carries not-applicable justifications and risk acceptances, and their aggregate is a shadow control estate -- diff the acceptance list annually against actual incidents, because acceptances empirically tend to predict breaches. Third, the internal audit function: findings referencing clauses rather than systems are a leading indicator of a documentation-first ISMS -- the ratio is a cheap metric that predicts the collision points two years before a red team confirms them.
+Three surfaces the cadence argument implies that ISMS programs rarely touch. First, the registrar's own data: accredited certification directories expose client names, standards, and sometimes scope statements -- a reconnaissance surface the ISMS never inventories, and I would treat it as a public asset register. Second, exception inventories: every SoA carries not-applicable justifications and risk acceptances, and their aggregate is a shadow control estate -- diff the acceptance list annually against actual incidents, because acceptances empirically tend to predict breaches. 
+## Proof of concept
+
+`v5-poc/iso27001-implementation-notes-poc.py` scores the register the way an attacker would: evidence half-life against the stated cadence (green rot), one artifact cited by multiple controls (double-counting), and scope notes that quietly shrink the sampling frame below the population (unsampled principals). On the fixture it exits 1 with:
+
+```python
+        d = parse_date(r["evidence_date"])
+        cad = CADENCE_DAYS.get(r["cadence"], 400)
+        if d is None:
+            print("[ROT] %s: no dated evidence for a %s cadence control"
+                  % (r["control"], r["cadence"]))
+            rot += 1
+        elif (TODAY - d).days > cad:
+            print("[ROT] %s evidence dated %s, review cadence %s"
+                  % (r["control"], r["evidence_date"], r["cadence"]))
+            rot += 1
+```
+
+Expected: `controls: 6 | green-rot: 5 | double-counted evidence: 1 | unsampled: 1`, a `[DOUBLE]` line for the access review cited twice, and `verdict: register supports certification, not operations`. A register whose evidence loop is current exits 0.
+
+## The lab
+
+`v5-lab/iso27001-implementation-notes-lab.yml` runs the validator in a container against a fixture register; export your own register with the same five columns and the internal-audit plan gates on exit code.
 
 ---
 
