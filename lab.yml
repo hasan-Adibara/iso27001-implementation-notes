@@ -1,0 +1,24 @@
+# Lab for iso27001-implementation-notes. The validator works on the register
+# your certification already maintains, so the lab is a container that scores
+# a fixture register and a workflow for scoring your own export each quarter.
+#
+# One-shot (from this directory):
+#   docker compose up -d
+#   docker compose exec register python /poc.py /srv/register.csv
+#   # or from the host, no docker:
+#   python ../v5-poc/iso27001-implementation-notes-poc.py
+#   docker compose down -v
+#
+# Against YOUR program: export the controls register with columns
+# control,cadence,evidence,evidence_date,scope_note, mount it over the
+# fixture, and gate the internal-audit plan on exit code. A green-rot hit is
+# a scheduling instruction: re-verify that evidence before the surveillance
+# audit asks for it.
+
+services:
+  register:
+    image: python:3.12-alpine
+    volumes:
+      - ../v5-poc/iso27001-implementation-notes-poc.py:/poc.py:ro
+      - ./iso27001-implementation-notes-fixture:/srv:ro
+    command: python /poc.py /srv/register.csv
